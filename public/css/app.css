@@ -97,11 +97,12 @@ body {
 .kiosk-layout {
   display: grid;
   min-height: 100vh;
-  padding: clamp(1rem, 3vw, 2rem);
+  --kiosk-gutter: clamp(1rem, 3vw, 2rem);
+  padding: var(--kiosk-gutter);
   place-items: safe center;
 }
 .kiosk-layout .page {
-  width: min(100%, 68rem);
+  width: min(100%, 80rem);
   margin: 0 auto;
   padding: 0;
 }
@@ -384,7 +385,7 @@ button:not(.danger-button):hover,
 
 /* Kiosk page layout, panels, and instructions. */
 .kiosk-page {
-  max-width: 66rem;
+  max-width: 1280px;
   margin: 0 auto;
 }
 .kiosk-heading {
@@ -438,16 +439,32 @@ button:not(.danger-button):hover,
 }
 .kiosk-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 520px minmax(0, 1fr);
   gap: 1rem;
 }
 .kiosk-scan-panel {
   grid-column: 1;
   grid-row: 1;
+  align-self: start;
 }
-.kiosk-destination-panel {
-  grid-column: 2;
-  grid-row: 1;
+.kiosk-panel.kiosk-destination-panel {
+  padding: 2.5rem;
+}
+.kiosk-layout:has(.kiosk-destination-panel) .kiosk-destination-panel {
+  position: fixed;
+  z-index: 1;
+  left: max(
+    calc(var(--kiosk-gutter) + 536px),
+    calc((100vw - 80rem) / 2 + 536px)
+  );
+  bottom: var(--kiosk-gutter);
+  width: min(
+    calc(100vw - var(--kiosk-gutter) - var(--kiosk-gutter) - 536px),
+    calc(80rem - 536px)
+  );
+  min-height: max(0px, calc(100vh - 18rem));
+  max-height: calc(100vh - var(--kiosk-gutter) - var(--kiosk-gutter));
+  overflow-y: auto;
 }
 .kiosk-appointment-panel {
   grid-column: 1 / -1;
@@ -647,6 +664,7 @@ button:not(.danger-button):hover,
   padding: 0.9rem 1rem;
   border-left: 4px solid var(--accent);
   background: var(--card);
+  max-width: 520px;
 }
 .kiosk-message-success {
   color: #166534;
@@ -669,11 +687,21 @@ button:not(.danger-button):hover,
   .kiosk-heading-actions {
     margin-top: 1rem;
   }
+  .kiosk-message-info {
+    margin-top: 1rem;
+  }
   .kiosk-status {
     margin-top: 0;
   }
   .kiosk-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 520 px 1fr;
+  }
+  .kiosk-layout:has(.kiosk-destination-panel) .kiosk-destination-panel {
+    position: static;
+    width: auto;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
   }
   .kiosk-scan-panel,
   .kiosk-destination-panel,
@@ -681,6 +709,7 @@ button:not(.danger-button):hover,
     grid-column: auto;
     grid-row: auto;
   }
+  
   .kiosk-panel {
     min-height: auto;
   }
