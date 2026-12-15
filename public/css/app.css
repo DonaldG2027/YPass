@@ -97,11 +97,12 @@ body {
 .kiosk-layout {
   display: grid;
   min-height: 100vh;
-  padding: clamp(1rem, 3vw, 2rem);
+  --kiosk-gutter: clamp(1rem, 3vw, 2rem);
+  padding: var(--kiosk-gutter);
   place-items: safe center;
 }
 .kiosk-layout .page {
-  width: min(100%, 68rem);
+  width: min(100%, 80rem);
   margin: 0 auto;
   padding: 0;
 }
@@ -384,7 +385,7 @@ button:not(.danger-button):hover,
 
 /* Kiosk page layout, panels, and instructions. */
 .kiosk-page {
-  max-width: 66rem;
+  max-width: 1280px;
   margin: 0 auto;
 }
 .kiosk-heading {
@@ -438,16 +439,19 @@ button:not(.danger-button):hover,
 }
 .kiosk-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 520px minmax(0, 1fr);
   gap: 1rem;
 }
 .kiosk-scan-panel {
   grid-column: 1;
   grid-row: 1;
+  align-self: start;
 }
 .kiosk-destination-panel {
   grid-column: 2;
   grid-row: 1;
+  margin-top: -4rem;
+  overflow-y: auto;
 }
 .kiosk-appointment-panel {
   grid-column: 1 / -1;
@@ -701,6 +705,7 @@ button:not(.danger-button):hover,
   padding: 0.9rem 1rem;
   border-left: 4px solid var(--accent);
   background: var(--card);
+  max-width: 520px;
 }
 .kiosk-message-success {
   color: #166534;
@@ -723,6 +728,9 @@ button:not(.danger-button):hover,
   .kiosk-heading-actions {
     margin-top: 1rem;
   }
+  .kiosk-message-info {
+    margin-top: 1rem;
+  }
   .kiosk-status {
     margin-top: 0;
   }
@@ -735,6 +743,11 @@ button:not(.danger-button):hover,
     grid-column: auto;
     grid-row: auto;
   }
+  .kiosk-destination-panel {
+    margin-top: 0;
+    overflow: visible;
+  }
+  
   .kiosk-panel {
     min-height: auto;
   }
